@@ -1,0 +1,29 @@
+{
+  "name": "hummingbird-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Booking API for the Hummingbird Surf House booking engine (Express + MongoDB).",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-preserve-output src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/",
+    "set-admin-password": "node scripts/set-admin-password.js"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "mongoose": "^8.24.12",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.4",
+    "pdfkit": "^0.21.0"
+  }
+}

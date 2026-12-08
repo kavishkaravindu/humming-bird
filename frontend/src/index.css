@@ -1,0 +1,398 @@
+@import "tailwindcss";
+/* The booking engine is a separate app with its own styles: keep it out of this site's CSS. */
+@source not "../booking-engine";
+
+/* ==========================================================================
+   Hummingbird Surf House — design tokens
+   Warm ivory & sand grounds, deep forest green, muted olive, champagne gold,
+   rich charcoal. Cormorant Garamond for display, Jost for text.
+   ========================================================================== */
+@theme {
+  --font-serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-logo: "Cinzel", "Trajan Pro", "Bodoni Moda", Georgia, serif;
+
+  --color-ivory: #F7F3EB;
+  --color-cream: #EFE8DB;
+  --color-sand: #E3D8C5;
+  --color-forest: #1C2620;
+  --color-forest-soft: #26332A;
+  --color-olive: #5D6A4C;
+  --color-olive-soft: #8C9479;
+  --color-champagne: #C2A56E;
+  --color-champagne-deep: #7A6436;
+  --color-charcoal: #1E1D1A;
+  --color-ink: #2D2B27;
+  --color-muted: #5E5A51;
+  --color-hairline: #DBD1BE;
+
+  /* Logo colours: the deep green lettering and the teal wave */
+  --color-logo: #134A3E;
+  --color-lagoon: #2B7F87;
+  --color-lagoon-soft: #7CC3C4;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgba(194, 165, 110, 0.28);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.display-xl {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7.4vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.display-lg {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.display-md {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+/* Unified photographic grade — calms the bright phone photography so real
+   property images sit comfortably beside the editorial location imagery. */
+.photo-grade {
+  filter: saturate(0.84) contrast(1.03) sepia(0.06) brightness(0.99);
+}
+
+/* ==========================================================================
+   Buttons — square, tracked, with a slow fill that rises from the baseline
+   ========================================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 52px;
+  padding: 0 2rem;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition:
+    color 0.6s var(--ease-luxe),
+    border-color 0.6s var(--ease-luxe),
+    background-color 0.6s var(--ease-luxe);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-luxe);
+}
+.btn:hover::before {
+  transform: scaleY(1);
+}
+.btn svg {
+  transition: transform 0.6s var(--ease-luxe);
+}
+.btn:hover svg {
+  transform: translateX(4px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 1.4rem;
+  font-size: 10.5px;
+}
+
+/* Deep forest → champagne */
+.btn-primary {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+.btn-primary::before {
+  background-color: var(--color-olive);
+}
+
+/* Ivory on dark imagery */
+.btn-light {
+  background-color: var(--color-ivory);
+  color: var(--color-forest);
+}
+.btn-light::before {
+  background-color: var(--color-champagne);
+}
+
+/* Hairline outline on light grounds */
+.btn-outline {
+  border-color: rgba(30, 29, 26, 0.28);
+  color: var(--color-ink);
+}
+.btn-outline::before {
+  background-color: var(--color-forest);
+}
+.btn-outline:hover {
+  color: var(--color-ivory);
+  border-color: var(--color-forest);
+}
+
+/* Hairline outline on dark grounds */
+.btn-outline-light {
+  border-color: rgba(247, 243, 235, 0.45);
+  color: var(--color-ivory);
+}
+.btn-outline-light::before {
+  background-color: var(--color-ivory);
+}
+.btn-outline-light:hover {
+  color: var(--color-forest);
+  border-color: var(--color-ivory);
+}
+
+/* Text link with a drawn underline that retracts and redraws on hover */
+.link-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.6s var(--ease-luxe), color 0.4s var(--ease-luxe);
+}
+.link-line:hover {
+  animation: link-redraw 0.9s var(--ease-luxe);
+}
+.link-line svg {
+  transition: transform 0.6s var(--ease-luxe);
+}
+.link-line:hover svg {
+  transform: translateX(4px);
+}
+@keyframes link-redraw {
+  0% { background-size: 100% 1px; background-position: 100% 100%; }
+  45% { background-size: 0% 1px; background-position: 100% 100%; }
+  46% { background-size: 0% 1px; background-position: 0 100%; }
+  100% { background-size: 100% 1px; background-position: 0 100%; }
+}
+
+/* Minimal field — underline only */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0.7rem 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-ink);
+  border-radius: 0;
+  transition: border-color 0.4s var(--ease-luxe);
+}
+.field::placeholder {
+  color: rgba(94, 90, 81, 0.55);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--color-forest);
+}
+.field-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Image hover: slow, restrained zoom */
+.img-zoom {
+  transition: transform 1.6s var(--ease-luxe);
+}
+.group:hover .img-zoom {
+  transform: scale(1.045);
+}
+
+}
+
+/* ==========================================================================
+   Scroll reveals (driven by components/fx/MotionLayer.tsx)
+   Uses individual `translate`/`scale` properties so it never fights with
+   transforms set by the motion library.
+   ========================================================================== */
+.fx-reveal {
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 1.2s var(--ease-luxe) var(--fx-delay, 0ms),
+    translate 1.4s var(--ease-luxe) var(--fx-delay, 0ms);
+}
+.fx-reveal.fx-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Images: a soft curtain lifts while the photograph settles */
+.fx-img {
+  clip-path: inset(10% 0 0 0);
+  opacity: 0;
+  transition:
+    clip-path 1.6s var(--ease-luxe) var(--fx-delay, 0ms),
+    opacity 1.2s var(--ease-luxe) var(--fx-delay, 0ms);
+}
+.fx-img > img,
+.fx-img > div > img {
+  scale: 1.08;
+  transition: scale 2.2s var(--ease-luxe) var(--fx-delay, 0ms);
+}
+.fx-img.fx-in {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+.fx-img.fx-in > img,
+.fx-img.fx-in > div > img {
+  scale: 1;
+}
+
+/* Hairline accents draw in */
+.fx-line {
+  transform-origin: left center;
+  scale: 0 1;
+  transition: scale 1.4s var(--ease-luxe) var(--fx-delay, 0ms);
+}
+.fx-line.fx-in {
+  scale: 1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-reveal,
+  .fx-img,
+  .fx-line,
+  .fx-img > img,
+  .fx-img > div > img {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .link-line:hover {
+    animation: none;
+  }
+}
+
+/* Subtle film grain for dark cinematic grounds */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Hide scrollbars on horizontal tab rails */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

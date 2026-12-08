@@ -1,0 +1,44 @@
+/* src/app/booking.css
+ *
+ * Styles that only the booking flow renders: the react-datepicker base reset
+ * and the plain status message used while a payment page loads.
+ *
+ * Imported by src/app/(booking)/layout.tsx AFTER globals.css — keep that order.
+ * The calendar's detailed skin lives next to the calendar itself, in
+ * (booking)/date/DateClient.tsx, scoped to `.calendar-shell`.
+ */
+
+.react-datepicker {
+  width: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: inherit;
+  color: var(--color-ink) !important;
+}
+
+.react-datepicker__header {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.react-datepicker__day {
+  border-radius: 0 !important;
+}
+
+.status-message {
+  max-width: 500px;
+  margin: 100px auto;
+  padding: 40px 20px;
+  text-align: center;
+  background-color: #fff;
+  border: 1px solid var(--color-hairline);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-ink);
+}
+.status-message.error {
+  color: #8a2f2f;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Ocean Breeze Hotel & Resort",
+  "description": "A timeless five-star beachfront boutique hotel and sanctuary on the southern coast of Sri Lanka, blending minimalist architecture with natural coastal elegance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
