@@ -12,7 +12,7 @@ import airportTransferImg from '../assets/images/airport_transfer.png';
 import beachAccessImg from '../assets/images/beach_access.png';
 
 // Real property photos (public/assets/Hummingbird Surf House)
-const REAL_PHOTO_DIR = '/assets/Hummingbird%20Surf%20House/';
+const REAL_PHOTO_DIR = `${import.meta.env.BASE_URL}assets/Hummingbird%20Surf%20House/`;
 const realGardenDiningImg = REAL_PHOTO_DIR + '01_937976499.jpg';
 const realEntranceImg = REAL_PHOTO_DIR + '02_937976730.jpg';
 const realRoomDeskImg = REAL_PHOTO_DIR + '03_937976731.jpg';
@@ -22,7 +22,7 @@ const realBedroomImg = REAL_PHOTO_DIR + '06_937976735.jpg';
 const realRoomWorkspaceImg = REAL_PHOTO_DIR + '07_937976737.jpg';
 
 // Room photos (public/assets/rooms), resized from "asset humming bird/rooms]"
-const ROOM_PHOTO_DIR = '/assets/rooms/';
+const ROOM_PHOTO_DIR = `${import.meta.env.BASE_URL}assets/rooms/`;
 const roomPhoto = (n: string) => `${ROOM_PHOTO_DIR}humming-bird-surf-house-bedroom-${n}.jpg`;
 
 export const ROOM_PHOTOS: { src: string; alt: string }[] = [

@@ -6,7 +6,7 @@ import { motion } from 'motion/react';
    emblem (cut out from the master artwork) with the lettering set in type
    so it stays crisp and legible on both ivory and forest grounds.
    -------------------------------------------------------------------------- */
-export const LOGO_EMBLEM_SRC = '/brand/hummingbird-emblem.webp';
+export const LOGO_EMBLEM_SRC = `${import.meta.env.BASE_URL}brand/hummingbird-emblem.webp`;
 
 /** The hummingbird, sun and wave emblem on its own. Sized by `className`. */
 export function BrandMark({ className = 'h-10 w-auto' }: { className?: string }) {

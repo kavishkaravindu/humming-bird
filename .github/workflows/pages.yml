@@ -1,0 +1,61 @@
+# Publishes the website (frontend/) to GitHub Pages on every push to main.
+# Only the website goes to Pages: the API, admin dashboard and booking engine
+# need a server and are not part of this deploy.
+#
+# Optional repository variables (Settings > Secrets and variables > Actions > Variables):
+#   VITE_API_URL             where the API is hosted, for live content from the admin
+#   VITE_BOOKING_ENGINE_URL  where the booking engine is hosted, for the Book Now buttons
+# Without VITE_API_URL the website shows its built-in content.
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '!frontend/booking-engine/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_BOOKING_ENGINE_URL: ${{ vars.VITE_BOOKING_ENGINE_URL }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
